@@ -8,7 +8,8 @@ class MessagesController < ApplicationController
   end
 
   def show
-    @message = Message.where(id: params[:id]).first
+    @message = current_user.messages.where(id: params[:id]).first
+    head :not_found unless @message
   end
 
   def destroy
