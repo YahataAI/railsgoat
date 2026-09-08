@@ -36,7 +36,8 @@ class PayController < ApplicationController
   end
 
   def decrypted_bank_acct_num
-    decrypted = Encryption.decrypt_sensitive_value(params[:value_to_decrypt])
+    pay = current_user.pay.find_by(bank_account_num: params[:value_to_decrypt])
+    decrypted = Encryption.decrypt_sensitive_value(pay.bank_account_num) if pay
     respond_to do |format|
       format.json { render json: {account_num: decrypted || "No Data" } }
     end
