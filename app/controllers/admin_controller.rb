@@ -21,6 +21,7 @@ class AdminController < ApplicationController
   end
 
   def get_all_users
+    return head :forbidden unless is_admin?
     @users = User.all
   end
 
