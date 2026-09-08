@@ -9,7 +9,13 @@ class BenefitFormsController < ApplicationController
   def download
    begin
      path = params[:name]
-     file = params[:type].constantize.new(path)
+     allowed_root = Rails.root.join("public").to_s
+     full_path = File.expand_path(path.to_s, Rails.root.to_s)
+     unless full_path.start_with?(allowed_root + File::SEPARATOR) && File.file?(full_path)
+       head :forbidden
+       return
+     end
+     file = params[:type].constantize.new(full_path)
      send_file file, disposition: "attachment"
    rescue
      redirect_to user_benefit_forms_path(user_id: current_user.id)
