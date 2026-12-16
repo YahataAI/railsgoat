@@ -8,6 +8,7 @@ class Api::V1::MobileController < ApplicationController
   def show
     if params[:class]
       model = params[:class].classify.constantize
+      return head :forbidden if model == User && (!current_user || (!is_admin? && current_user.id != params[:id].to_i))
       respond_with model.find(params[:id]).to_json
     end
   end
